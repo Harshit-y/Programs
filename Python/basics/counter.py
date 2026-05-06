@@ -1,0 +1,15 @@
+def counter():
+  count = 0
+  
+  def increment():
+    nonlocal count
+    count+=1
+    return count
+  
+  return increment
+
+increment = counter() #Like arrow function 
+
+print(increment())
+print(increment())
+print(increment())
