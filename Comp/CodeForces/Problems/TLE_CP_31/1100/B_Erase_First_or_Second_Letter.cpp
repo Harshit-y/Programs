@@ -11,7 +11,7 @@ using namespace std;
 const int MOD = 1e9 + 7;
 
 #pragma GCC optimize("unroll-loops")
-#pragma GCC optimize("03,unroll-loops")
+#pragma GCC optimize("O3,unroll-loops")
 #pragma GCC target("avx2,bmi,bmi2,lzcnt,popcnt")
 
 #define HARSHIT ios_base::sync_with_stdio(0), cin.tie(0), cout.tie(0)
@@ -24,15 +24,19 @@ void solve()
   cin >> n;
   string s;
   cin >> s;
+  int freq[26] = {0};
+  int uniq = 0;
   ll ans = 0;
-  for (int i = 0; i < n - 1; i++)
+  for (int i = 0; i < n; i++)
   {
-    if (s[i] != s[i + 1])
-      ans += 2;
-    else
-      ans += 1;
+    char c = s[i];
+    if (freq[c - 'a'] == 0)
+    {
+      uniq++;
+    }
+    freq[c - 'a']++;
+    ans += uniq;
   }
-
   cout << ans << '\n';
 }
 
